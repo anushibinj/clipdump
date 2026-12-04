@@ -8,6 +8,13 @@ All notable changes to Clipdump are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-04
+
+### Fixed
+
+- The release build failed on a timing test that allowed 3 s on a slow runner. It now allows 10 s. No change to app
+  behaviour.
+
 ## [0.12.0] - 2026-12-04
 
 ### Added
