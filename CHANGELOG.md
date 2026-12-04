@@ -8,6 +8,17 @@ All notable changes to Clipdump are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-04
+
+### Added
+
+- Tasks: double-click a task to edit its title.
+
+### Changed
+
+- The bar now remembers when it was maximized and comes back maximized the next time it is shown.
+- The locked task title in the focus banner is larger and easier to read.
+
 ## [0.11.1] - 2026-11-27
 
 ### Fixed
