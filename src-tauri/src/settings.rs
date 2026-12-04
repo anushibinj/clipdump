@@ -99,6 +99,8 @@ pub struct Settings {
     /// The bar position the user chose, per monitor. Empty until the bar is
     /// dragged; a monitor without an entry gets the default placement.
     pub window_positions: Vec<SavedPosition>,
+    /// The bar was maximized when the user last closed it; it opens maximized again.
+    pub window_maximized: bool,
     /// Base URL of an OpenAI compatible server (`https://api.openai.com/v1`,
     /// `http://localhost:11434/v1` for Ollama). Empty means "Split" is not set up.
     pub llm_base_url: String,
@@ -133,6 +135,7 @@ impl Default for Settings {
             hotkey: crate::hotkey::DEFAULT_HOTKEY.to_owned(),
             start_at_login: true,
             window_positions: Vec::new(),
+            window_maximized: false,
             llm_base_url: String::new(),
             llm_model: String::new(),
             llm_api_key: String::new(),
@@ -305,6 +308,7 @@ impl Settings {
             hotkey: field(obj, "hotkey", d.hotkey, issues),
             start_at_login: field(obj, "start_at_login", d.start_at_login, issues),
             window_positions: field(obj, "window_positions", d.window_positions, issues),
+            window_maximized: field(obj, "window_maximized", d.window_maximized, issues),
             llm_base_url: field(obj, "llm_base_url", d.llm_base_url, issues),
             llm_model: field(obj, "llm_model", d.llm_model, issues),
             llm_api_key: field(obj, "llm_api_key", d.llm_api_key, issues),

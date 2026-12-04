@@ -163,6 +163,20 @@ fn rect_of(pos: &PhysicalPosition<i32>, size: &PhysicalSize<u32>) -> PhysRect {
 /// next monitor change; the bar's content is laid out in CSS pixels and does
 /// not depend on it.
 fn position_on_cursor_monitor(app: &AppHandle, w: &WebviewWindow) {
+    let want_max = app
+        .state::<AppState>()
+        .settings
+        .read()
+        .unwrap_or_else(|e| e.into_inner())
+        .window_maximized;
+    if want_max {
+        // Maximize fills the monitor the window is on; no placing or sizing.
+        let _ = w.maximize();
+        return;
+    }
+    if w.is_maximized().unwrap_or(false) {
+        let _ = w.unmaximize();
+    }
     let under_cursor = app
         .cursor_position()
         .ok()
@@ -256,6 +270,28 @@ pub fn remember_position(app: &AppHandle) {
         if !crate::settings::remember_position(&mut s.window_positions, &key, x, y) {
             return;
         }
+        s.clone()
+    };
+    if let Some(saver) = state.saver.get() {
+        saver.request(snapshot);
+    }
+}
+
+/// Remember whether the user left the bar maximized (called on each resize of
+/// the visible bar; the saver coalesces the burst into one write).
+pub fn remember_maximized(app: &AppHandle) {
+    let Some(w) = main_window(app) else { return };
+    if !w.is_visible().unwrap_or(false) {
+        return;
+    }
+    let max = w.is_maximized().unwrap_or(false);
+    let state = app.state::<AppState>();
+    let snapshot = {
+        let mut s = state.settings.write().unwrap_or_else(|e| e.into_inner());
+        if s.window_maximized == max {
+            return;
+        }
+        s.window_maximized = max;
         s.clone()
     };
     if let Some(saver) = state.saver.get() {

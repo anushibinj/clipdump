@@ -175,6 +175,7 @@ pub fn run() {
                 // instant (Alt+F4, taskbar close, etc. all land here).
                 // Only a user drag is remembered (see `window::remember_position`).
                 tauri::WindowEvent::Moved(_) => window::remember_position(win.app_handle()),
+                tauri::WindowEvent::Resized(_) => window::remember_maximized(win.app_handle()),
                 tauri::WindowEvent::CloseRequested { api, .. } => {
                     api.prevent_close();
                     window::hide(win.app_handle());
