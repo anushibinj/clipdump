@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { Check, Circle, CircleDot, Clock, Hourglass, Lock, NotebookPen, Paperclip, Star, Timer } from "lucide-react";
+import { Check, Circle, CircleDot, Clock, Hourglass, Lock, NotebookPen, Paperclip, Pencil, Star, Timer } from "lucide-react";
 import { formatDuration } from "@/lib/focus";
 import type { Task } from "@/lib/ipc";
 import { KIND_LABEL, SIZE_LABEL, SIZE_TITLE, isDeferred } from "@/lib/tasks";
@@ -18,7 +18,7 @@ interface TaskRowProps {
   /** Minute rounded "now" (lib/time.ts `minuteNow`), so the memo holds within a minute. */
   now: number;
   onSelect: (id: number) => void;
-  /** Double-click on the row: edit the title in the input (same as F2). */
+  /** Double-click on the row or the pencil button: edit the title in the input (same as F2). */
   onEditTitle: (id: number) => void;
   /** Click on the status circle: waiting, in flight, done, and around. */
   onAdvance: (id: number) => void;
@@ -218,6 +218,17 @@ export const TaskRow = memo(function TaskRow({
             </button>
           )
         )}
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-label={`Edit title of ${task.title}`}
+          title="Edit title (F2)"
+          disabled={locked}
+          onClick={() => onEditTitle(task.id)}
+          className="rounded p-0.5 text-muted-foreground opacity-0 transition-opacity group-hover/task:opacity-100 group-data-[selected=true]/task:opacity-100"
+        >
+          <Pencil className="size-3.5" aria-hidden />
+        </button>
         <button
           type="button"
           tabIndex={-1}
