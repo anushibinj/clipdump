@@ -8,6 +8,13 @@ All notable changes to Clipdump are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-04
+
+### Fixed
+
+- The build failed on a flaky timing check in the OCR worker tests: the "returns at once" test also counted
+  fixture setup, which is slow on busy CI machines. It now times only the shutdown. No change to app behaviour.
+
 ## [0.12.0] - 2026-12-04
 
 ### Added
