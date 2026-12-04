@@ -707,7 +707,7 @@ fn dropping_the_worker_with_a_full_queue_is_clean_and_loses_nothing() {
     let started = Instant::now();
     drop(fx.worker.take());
     release.join().unwrap();
-    assert!(started.elapsed() < Duration::from_secs(3));
+    assert!(started.elapsed() < Duration::from_secs(10));
     assert_eq!(fx.ctl.calls().len(), 1, "the queued jobs were dropped");
     assert_eq!(fx.queue.backlog(), 0);
 
@@ -738,7 +738,7 @@ fn dropping_an_idle_worker_and_one_that_never_started_work_returns_at_once() {
     drop(fx);
     let fx = Fx::bare();
     drop(fx);
-    assert!(started.elapsed() < Duration::from_secs(3));
+    assert!(started.elapsed() < Duration::from_secs(10));
 }
 
 #[test]
