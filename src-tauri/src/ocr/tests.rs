@@ -733,10 +733,13 @@ fn dropping_the_worker_with_a_full_queue_is_clean_and_loses_nothing() {
 
 #[test]
 fn dropping_an_idle_worker_and_one_that_never_started_work_returns_at_once() {
-    let started = Instant::now();
+    // Time only the drops: building the fixture is slow on busy CI runners.
     let fx = Fx::new();
+    let started = Instant::now();
     drop(fx);
+    assert!(started.elapsed() < Duration::from_secs(3));
     let fx = Fx::bare();
+    let started = Instant::now();
     drop(fx);
     assert!(started.elapsed() < Duration::from_secs(3));
 }
